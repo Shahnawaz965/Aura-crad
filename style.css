@@ -1,0 +1,1150 @@
+/*=========================================
+        AuraCards v2.0
+=========================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+
+    --bg:#07111f;
+    --card:rgba(255,255,255,.10);
+    --border:rgba(255,255,255,.15);
+
+    --blue:#3B82F6;
+    --purple:#7C3AED;
+    --cyan:#06B6D4;
+
+    --white:#ffffff;
+    --text:#E2E8F0;
+    --muted:#94A3B8;
+
+    --radius:28px;
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--bg);
+
+    color:var(--white);
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+}
+
+
+
+/*=============================
+      BACKGROUND
+=============================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-10;
+
+    background:
+
+    linear-gradient(
+
+    140deg,
+
+    #020617,
+
+    #0F172A,
+
+    #111827,
+
+    #1E3A8A);
+
+    background-size:400%;
+
+    animation:bgMove 15s ease infinite;
+
+}
+
+@keyframes bgMove{
+
+0%{
+
+background-position:0%;
+
+}
+
+50%{
+
+background-position:100%;
+
+}
+
+100%{
+
+background-position:0%;
+
+}
+
+}
+
+
+
+/*=============================
+        BLOBS
+=============================*/
+
+.blob{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+}
+
+.blob1{
+
+    width:350px;
+
+    height:350px;
+
+    background:#2563EB;
+
+    top:-100px;
+
+    left:-80px;
+
+    opacity:.35;
+
+}
+
+.blob2{
+
+    width:280px;
+
+    height:280px;
+
+    background:#9333EA;
+
+    bottom:-60px;
+
+    right:-60px;
+
+    opacity:.35;
+
+}
+
+.blob3{
+
+    width:250px;
+
+    height:250px;
+
+    background:#06B6D4;
+
+    top:40%;
+
+    left:50%;
+
+    opacity:.25;
+
+}
+
+
+
+/*=============================
+        APP
+=============================*/
+
+.app{
+
+    width:min(430px,95%);
+
+    margin:auto;
+
+    min-height:100vh;
+
+    padding:24px;
+
+}
+
+
+
+/*=============================
+        HEADER
+=============================*/
+
+header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:22px;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.logo i{
+
+    font-size:28px;
+
+    color:#60A5FA;
+
+}
+
+.logo h1{
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+
+
+/*=============================
+      HEADER BUTTONS
+=============================*/
+
+.header-actions{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+.icon-btn{
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:50%;
+
+    color:white;
+
+    font-size:18px;
+
+    backdrop-filter:blur(30px);
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid var(--border);
+
+    transition:.35s;
+
+}
+
+.icon-btn:hover{
+
+    transform:scale(1.08);
+
+    background:rgba(255,255,255,.16);
+
+}
+
+
+
+/*=============================
+      SUBJECT SELECTOR
+=============================*/
+
+.subject-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:18px;
+
+    border-radius:22px;
+
+    backdrop-filter:blur(25px);
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid var(--border);
+
+    margin-bottom:30px;
+
+}
+
+.subject-box i{
+
+    color:#60A5FA;
+
+}
+
+.subject-box select{
+
+    flex:1;
+
+    border:none;
+
+    outline:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:16px;
+
+}
+
+.subject-box option{
+
+    color:black;
+
+}
+/*=========================================
+            FLASHCARD
+=========================================*/
+
+main{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-top:15px;
+
+}
+
+.card{
+
+    width:100%;
+
+    height:520px;
+
+    perspective:1800px;
+
+    position:relative;
+
+}
+
+.card-inner{
+
+    position:relative;
+
+    width:100%;
+
+    height:100%;
+
+    transform-style:preserve-3d;
+
+    transition:transform .8s cubic-bezier(.2,.8,.2,1);
+
+}
+
+.card.flip .card-inner{
+
+    transform:rotateY(180deg);
+
+}
+
+
+
+/*=============================
+      FRONT & BACK
+=============================*/
+
+.card-front,
+.card-back{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:32px;
+
+    overflow:hidden;
+
+    backface-visibility:hidden;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(35px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+
+        0 15px 45px rgba(0,0,0,.35),
+
+        inset 0 0 20px rgba(255,255,255,.05);
+
+    padding:25px;
+
+}
+
+.card-back{
+
+    transform:rotateY(180deg);
+
+}
+
+
+
+/*=============================
+        CARD GLOW
+=============================*/
+
+.card-front::before,
+.card-back::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:280px;
+
+    height:280px;
+
+    border-radius:50%;
+
+    background:#2563EB;
+
+    opacity:.12;
+
+    filter:blur(90px);
+
+    right:-100px;
+
+    top:-100px;
+
+}
+
+.card-front::after,
+.card-back::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:240px;
+
+    height:240px;
+
+    border-radius:50%;
+
+    background:#9333EA;
+
+    opacity:.10;
+
+    filter:blur(90px);
+
+    left:-80px;
+
+    bottom:-80px;
+
+}
+
+
+
+/*=============================
+     FLOATING BUTTONS
+=============================*/
+
+.floating-btn{
+
+    position:absolute;
+
+    width:48px;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    background:rgba(255,255,255,.10);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    color:white;
+
+    font-size:18px;
+
+    transition:.35s;
+
+    z-index:10;
+
+}
+
+.floating-btn:hover{
+
+    transform:scale(1.08);
+
+}
+
+.fav-card-btn{
+
+    left:18px;
+
+    top:18px;
+
+}
+
+.speak-card-btn{
+
+    right:18px;
+
+    top:18px;
+
+}
+
+
+
+/*=============================
+      PROGRESS BADGE
+=============================*/
+
+.progress-badge{
+
+    position:absolute;
+
+    top:18px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    padding:10px 18px;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+
+        135deg,
+
+        #3B82F6,
+
+        #7C3AED
+
+    );
+
+    font-weight:600;
+
+    font-size:14px;
+
+}
+
+
+
+/*=============================
+      CATEGORY CHIP
+=============================*/
+
+.category-chip{
+
+    margin-top:80px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.category-chip i{
+
+    color:#38BDF8;
+
+}
+
+
+
+/*=============================
+        QUESTION
+=============================*/
+
+.question-box{
+
+    height:230px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+#question{
+
+    font-size:2rem;
+
+    line-height:1.5;
+
+    font-weight:700;
+
+}
+
+
+
+/*=============================
+          HINT
+=============================*/
+
+.hint-box{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#CBD5E1;
+
+    margin-bottom:20px;
+
+}
+
+
+
+/*=============================
+         DIVIDER
+=============================*/
+
+.divider{
+
+    width:100%;
+
+    height:1px;
+
+    background:rgba(255,255,255,.15);
+
+    margin-bottom:20px;
+
+}
+
+
+
+/*=============================
+        FLIP BUTTON
+=============================*/
+
+.flip-btn{
+
+    width:100%;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #2563EB,
+
+    #7C3AED);
+
+    transition:.35s;
+
+}
+
+.flip-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/*=============================
+        ANSWER
+=============================*/
+
+.answer-chip{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    background:rgba(34,197,94,.15);
+
+    color:#4ADE80;
+
+    margin-top:30px;
+
+}
+
+.answer-box{
+
+    height:170px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+#answer{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+.explanation-box{
+
+    text-align:center;
+
+    line-height:1.8;
+
+    color:#CBD5E1;
+
+    margin-bottom:25px;
+
+}
+/*=========================================
+        BOTTOM CONTROLS
+=========================================*/
+
+.bottom-controls{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:15px;
+
+    margin-top:30px;
+
+}
+
+.control-btn{
+
+    height:70px;
+
+    border:none;
+
+    border-radius:22px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    color:white;
+
+    transition:.35s;
+
+}
+
+.control-btn i{
+
+    font-size:22px;
+
+}
+
+.control-btn span{
+
+    font-size:13px;
+
+}
+
+.control-btn:hover{
+
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,.14);
+
+    box-shadow:0 15px 35px rgba(37,99,235,.25);
+
+}
+
+.primary-btn{
+
+    background:linear-gradient(
+
+        135deg,
+
+        #2563EB,
+
+        #7C3AED
+
+    );
+
+}
+
+
+
+/*=========================================
+         PROGRESS BAR
+=========================================*/
+
+.progress-container{
+
+    margin-top:25px;
+
+}
+
+.progress-track{
+
+    width:100%;
+
+    height:10px;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.progress-fill{
+
+    width:5%;
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+
+        90deg,
+
+        #38BDF8,
+
+        #2563EB,
+
+        #7C3AED
+
+    );
+
+    transition:.5s;
+
+}
+
+
+
+/*=========================================
+         TIMER CARD
+=========================================*/
+
+.timer-card{
+
+    margin-top:25px;
+
+    padding:20px;
+
+    border-radius:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    backdrop-filter:blur(25px);
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.timer-icon{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+
+        135deg,
+
+        #2563EB,
+
+        #7C3AED
+
+    );
+
+}
+
+.timer-icon i{
+
+    font-size:24px;
+
+}
+
+.timer-text{
+
+    flex:1;
+
+}
+
+.timer-text small{
+
+    color:#CBD5E1;
+
+}
+
+.timer-text h2{
+
+    margin-top:5px;
+
+    font-size:28px;
+
+}
+
+.timer-info{
+
+    width:90px;
+
+    font-size:11px;
+
+    color:#94A3B8;
+
+    text-align:right;
+
+}
+
+
+
+/*=========================================
+            FOOTER
+=========================================*/
+
+footer{
+
+    margin:30px 0;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+    color:#CBD5E1;
+
+    font-size:14px;
+
+}
+
+
+
+/*=========================================
+       BUTTON ANIMATIONS
+=========================================*/
+
+.icon-btn,
+.control-btn,
+.floating-btn,
+.flip-btn{
+
+    transition:
+
+    transform .35s,
+
+    box-shadow .35s,
+
+    background .35s;
+
+}
+
+.icon-btn:active,
+.control-btn:active,
+.floating-btn:active,
+.flip-btn:active{
+
+    transform:scale(.92);
+
+}
+
+
+
+/*=========================================
+       SCROLLBAR
+=========================================*/
+
+::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563EB;
+
+    border-radius:20px;
+
+}
+
+
+
+/*=========================================
+       RESPONSIVE
+=========================================*/
+
+@media(max-width:480px){
+
+.app{
+
+    width:100%;
+
+    padding:18px;
+
+}
+
+.card{
+
+    height:470px;
+
+}
+
+#question{
+
+    font-size:1.7rem;
+
+}
+
+#answer{
+
+    font-size:1.7rem;
+
+}
+
+.bottom-controls{
+
+    gap:10px;
+
+}
+
+.control-btn{
+
+    height:65px;
+
+}
+
+.timer-card{
+
+    padding:16px;
+
+}
+
+.timer-text h2{
+
+    font-size:22px;
+
+}
+
+}
