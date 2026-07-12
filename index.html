@@ -3,499 +3,1068 @@
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
 
-    <meta name="theme-color"
-        content="#0B1020">
+<meta name="theme-color"
+content="#09111F">
 
-    <title>AuraCards | Smart Flashcard Quiz</title>
+<title>AuraCards v4.0</title>
 
-    <!-- Google Font -->
+<!-- Google Font -->
 
-    <link rel="preconnect"
-        href="https://fonts.googleapis.com">
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
 
-    <link rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin>
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
 
-    <!-- Font Awesome -->
+<!-- Icons -->
 
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- CSS -->
+<!-- CSS -->
 
-    <link rel="stylesheet"
-        href="style.css">
+<link rel="stylesheet"
+href="style.css">
 
 </head>
 
 <body>
 
-    <!-- Animated Background -->
+<!-- =============================
+        Animated Background
+============================= -->
 
-    <div class="background">
+<div class="background">
 
-        <span class="blob blob1"></span>
+<div class="blob blob1"></div>
 
-        <span class="blob blob2"></span>
+<div class="blob blob2"></div>
 
-        <span class="blob blob3"></span>
+<div class="blob blob3"></div>
 
-        <span class="grid"></span>
+<div id="particles"></div>
 
-    </div>
+</div>
 
 
 
-    <!-- Main App -->
+<!-- =============================
+            APPLICATION
+============================= -->
 
-    <div class="app">
+<div class="app">
 
+<!-- =============================
+        HOME SCREEN
+============================= -->
 
+<section
+id="homeScreen"
+class="screen active">
 
-        <!-- ===================
-             HEADER
-        ==================== -->
+<div class="logo-area">
 
-        <header>
+<div class="logo">
 
-            <div class="logo">
+<i class="fa-solid fa-brain"></i>
 
-                <i class="fa-solid fa-layer-group"></i>
+</div>
 
-                <h1>AuraCards</h1>
+<h1>
 
-            </div>
+AuraCards
 
+</h1>
 
+<p>
 
-            <div class="header-actions">
+Learn Smarter.<br>
 
-                <button
-                    id="favoriteBtn"
-                    class="icon-btn">
+Remember Longer.
 
-                    <i class="fa-regular fa-heart"></i>
+</p>
 
-                </button>
+</div>
 
 
 
-                <button
-                    id="themeBtn"
-                    class="icon-btn">
+<!-- =============================
+        SETTINGS
+============================= -->
 
-                    <i class="fa-solid fa-moon"></i>
+<div class="settings">
 
-                </button>
+<div class="setting-card">
 
-            </div>
+<label>
 
-        </header>
+<i class="fa-solid fa-book"></i>
 
+Subject
 
+</label>
 
-        <!-- ===================
-             SUBJECT SELECTOR
-        ==================== -->
+<select id="category">
 
-        <section class="subject-box">
+<option value="18">
 
-            <i class="fa-solid fa-book-open"></i>
+Computer Science
 
-            <select id="categorySelect">
+</option>
 
-                <option value="9">
+<option value="17">
 
-                    General Knowledge
+Science
 
-                </option>
+</option>
 
-                <option value="17">
+<option value="19">
 
-                    Science & Nature
+Mathematics
 
-                </option>
+</option>
 
-                <option value="18">
+<option value="9">
 
-                    Computer Science
+General Knowledge
 
-                </option>
+</option>
 
-                <option value="19">
+<option value="23">
 
-                    Mathematics
+History
 
-                </option>
+</option>
 
-                <option value="22">
+<option value="22">
 
-                    Geography
+Geography
 
-                </option>
+</option>
 
-                <option value="23">
+<option value="21">
 
-                    History
+Sports
 
-                </option>
+</option>
 
-                <option value="21">
+</select>
 
-                    Sports
+</div>
 
-                </option>
 
-                <option value="27">
 
-                    Animals
+<div class="setting-card">
 
-                </option>
+<label>
 
-            </select>
+<i class="fa-solid fa-layer-group"></i>
 
+Difficulty
 
+</label>
 
-            <i class="fa-solid fa-chevron-down"></i>
+<select id="difficulty">
 
-        </section>
+<option value="easy">
 
+Easy
 
+</option>
 
-        <!-- ===================
-             FLASHCARD
-        ==================== -->
+<option selected
+value="medium">
 
-        <main>
+Medium
 
-            <div
-                class="card"
-                id="flashCard">
+</option>
 
-                <div class="card-inner">
-                  <!-- ===========================
-     FRONT OF CARD
-============================ -->
+<option value="hard">
 
-<div class="card-front">
+Hard
 
-    <!-- Floating Action Buttons -->
+</option>
 
-    <button
-        class="floating-btn fav-card-btn"
-        id="cardFavoriteBtn">
+</select>
 
-        <i class="fa-solid fa-heart"></i>
+</div>
 
-    </button>
 
-    <button
-        class="floating-btn speak-card-btn"
-        id="speakBtn">
 
-        <i class="fa-solid fa-volume-high"></i>
+<div class="setting-card">
 
-    </button>
+<label>
 
+<i class="fa-regular fa-clock"></i>
 
-    <!-- Progress Badge -->
+Thinking Time
 
-    <div class="progress-badge">
+</label>
 
-        <span id="progress">
+<select id="thinkTime">
 
-            1 / 20
+<option value="30">
 
-        </span>
+30 Seconds
 
-    </div>
+</option>
 
+<option selected
+value="60">
 
-    <!-- Category -->
+1 Minute
 
-    <div class="category-chip">
+</option>
 
-        <i class="fa-solid fa-globe"></i>
+<option value="120">
 
-        <span id="cardCategory">
+2 Minutes
 
-            General Knowledge
+</option>
 
-        </span>
+</select>
 
-    </div>
+</div>
 
 
-    <!-- Question -->
 
-    <div class="question-box">
+<div class="setting-card">
 
-        <h2 id="question">
+<label>
 
-            Loading Flashcards...
+<i class="fa-solid fa-lightbulb"></i>
 
-        </h2>
+Explanation Time
 
-    </div>
+</label>
 
+<select id="answerTime">
 
-    <!-- Hint -->
+<option>
 
-    <div class="hint-box">
+10
 
-        <i class="fa-regular fa-lightbulb"></i>
+</option>
 
-        <span>
+<option selected>
 
-            Think before revealing the answer
+15
 
-        </span>
+</option>
 
-    </div>
+<option>
 
+20
 
-    <!-- Divider -->
+</option>
 
-    <div class="divider"></div>
+</select>
 
+</div>
 
-    <!-- Flip Button -->
 
-    <button
-        id="flipBtn"
-        class="flip-btn">
 
-        <i class="fa-regular fa-eye"></i>
+<div class="setting-card">
 
-        <span>
+<label>
 
-            Flip To See Answer
+<i class="fa-solid fa-list"></i>
 
-        </span>
+Questions
 
-    </button>
+</label>
+
+<select id="amount">
+
+<option>
+
+10
+
+</option>
+
+<option selected>
+
+20
+
+</option>
+
+<option>
+
+30
+
+</option>
+
+<option>
+
+50
+
+</option>
+
+</select>
+
+</div>
+
+
+
+<div class="setting-card">
+
+<label>
+
+<i class="fa-solid fa-palette"></i>
+
+Theme
+
+</label>
+
+<select id="theme">
+
+<option>
+
+Ocean Blue
+
+</option>
+
+<option>
+
+Neon Purple
+
+</option>
+
+<option>
+
+Dark
+
+</option>
+
+<option>
+
+AMOLED
+
+</option>
+
+<option>
+
+Light
+
+</option>
+
+</select>
+
+</div>
+
+
+
+<div class="setting-card">
+
+<label>
+
+<i class="fa-solid fa-volume-high"></i>
+
+Sound
+
+</label>
+
+<select id="sound">
+
+<option>
+
+ON
+
+</option>
+
+<option>
+
+OFF
+
+</option>
+
+</select>
+
+</div>
+
+
+
+<div class="setting-card">
+
+<label>
+
+<i class="fa-solid fa-mobile-screen"></i>
+
+Vibration
+
+</label>
+
+<select id="vibration">
+
+<option>
+
+ON
+
+</option>
+
+<option>
+
+OFF
+
+</option>
+
+</select>
+
+</div>
+
+
+
+<button
+id="startBtn"
+class="start-btn">
+
+<i class="fa-solid fa-play"></i>
+
+Start Learning
+
+</button>
+
+</div>
+
+<!-- Developer -->
+
+<div class="developer">
+
+<p>
+
+Designed & Developed by
+
+</p>
+
+<h2>
+
+Mohammad Shahnawaz Faiyaz
+
+</h2>
+
+<p>
+
+AuraCards v4.0
+
+</p>
+
+</div>
+
+</section>
+<!-- ==========================================
+                QUIZ SCREEN
+========================================== -->
+
+<section
+id="quizScreen"
+class="screen">
+
+<!-- =========================
+        HEADER
+========================= -->
+
+<header class="quiz-header">
+
+<button
+id="backBtn"
+class="icon-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</button>
+
+<div class="header-info">
+
+<h2 id="categoryName">
+
+Computer Science
+
+</h2>
+
+<p id="questionCount">
+
+Question 1 of 20
+
+</p>
+
+</div>
+
+<button
+id="themeBtn"
+class="icon-btn">
+
+<i class="fa-solid fa-palette"></i>
+
+</button>
+
+</header>
+
+
+
+<!-- =========================
+        PROGRESS
+========================= -->
+
+<div class="progress-card">
+
+<div class="progress-top">
+
+<span id="progressText">
+
+5%
+
+</span>
+
+<span id="scoreText">
+
+⭐ Score : 0
+
+</span>
+
+</div>
+
+<div class="progress-bar">
+
+<div
+id="progressFill"
+class="progress-fill">
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- =========================
+        QUIZ CARD
+========================= -->
+
+<div
+class="quiz-card"
+id="quizCard">
+
+<!-- Floating Buttons -->
+
+<button
+id="favoriteBtn"
+class="floating-btn left">
+
+<i class="fa-regular fa-heart"></i>
+
+</button>
+
+<button
+id="speakerBtn"
+class="floating-btn right">
+
+<i class="fa-solid fa-volume-high"></i>
+
+</button>
+
+
+
+<!-- Difficulty -->
+
+<div
+id="difficultyBadge"
+class="difficulty">
+
+Medium
+
+</div>
+
+
+
+<!-- Question -->
+
+<div class="question-box">
+
+<h2
+id="question">
+
+Loading Question...
+
+</h2>
+
+</div>
+
+
+
+<!-- Timer -->
+
+<div class="timer-box">
+
+<svg
+class="timer-ring"
+width="180"
+height="180">
+
+<circle
+
+cx="90"
+
+cy="90"
+
+r="75"
+
+class="ring-bg">
+
+</circle>
+
+<circle
+
+cx="90"
+
+cy="90"
+
+r="75"
+
+id="ringProgress"
+
+class="ring-progress">
+
+</circle>
+
+</svg>
+
+<div class="timer-text">
+
+<h1 id="timer">
+
+01:00
+
+</h1>
+
+<p>
+
+Think Carefully
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- =========================
+        OPTIONS
+========================= -->
+
+<div
+id="options"
+class="options">
+
+<button
+id="option1"
+class="option">
+
+Option A
+
+</button>
+
+<button
+id="option2"
+class="option">
+
+Option B
+
+</button>
+
+<button
+id="option3"
+class="option">
+
+Option C
+
+</button>
+
+<button
+id="option4"
+class="option">
+
+Option D
+
+</button>
+
+</div>
+
+
+
+<!-- =========================
+        RESULT
+========================= -->
+
+<div
+id="resultBox"
+class="result-box">
+
+Choose the correct answer before the timer ends.
+
+</div>
+
+</div>
+
+
+
+<!-- XP -->
+
+<div class="xp-card">
+
+<div>
+
+🏆 XP
+
+</div>
+
+<h2 id="xpText">
+
+0
+
+</h2>
+
+</div>
+
+</section>
+<!-- ==========================================
+            EXPLANATION SCREEN
+========================================== -->
+
+<section
+id="explanationScreen"
+class="screen">
+
+<div class="explanation-card">
+
+<div
+id="answerStatus"
+class="answer-status">
+
+✔ Correct!
+
+</div>
+
+<h2>
+
+Correct Answer
+
+</h2>
+
+<h1
+id="correctAnswer">
+
+Java
+
+</h1>
+
+<div class="explanation-box">
+
+<h3>
+
+📖 Explanation
+
+</h3>
+
+<p
+id="explanationText">
+
+Explanation will appear here...
+
+</p>
+
+</div>
+
+<div class="fact-box">
+
+<h3>
+
+💡 Did You Know?
+
+</h3>
+
+<p
+id="factText">
+
+Interesting fact will appear here...
+
+</p>
+
+</div>
+
+<div class="next-card">
+
+<div
+id="nextCountdown"
+class="countdown-circle">
+
+15
+
+</div>
+
+<p>
+
+Next Question In
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ==========================================
+            COMPLETE SCREEN
+========================================== -->
+
+<section
+id="completeScreen"
+class="screen">
+
+<div class="complete-card">
+
+<div class="trophy">
+
+🏆
+
+</div>
+
+<h1>
+
+Congratulations!
+
+</h1>
+
+<p>
+
+You have successfully completed today's learning session.
+
+</p>
+
+
+
+<div class="stats-grid">
+
+<div class="stat">
+
+<h2
+id="finalScore">
+
+0
+
+</h2>
+
+<span>
+
+Correct Answers
+
+</span>
+
+</div>
+
+
+
+<div class="stat">
+
+<h2
+id="finalAccuracy">
+
+0%
+
+</h2>
+
+<span>
+
+Accuracy
+
+</span>
+
+</div>
+
+
+
+<div class="stat">
+
+<h2
+id="finalXP">
+
+0
+
+</h2>
+
+<span>
+
+XP Earned
+
+</span>
+
+</div>
+
+
+
+<div class="stat">
+
+<h2
+id="finalStudyTime">
+
+00:00
+
+</h2>
+
+<span>
+
+Study Time
+
+</span>
+
+</div>
+
+
+
+<div class="stat">
+
+<h2
+id="finalStreak">
+
+🔥 1
+
+</h2>
+
+<span>
+
+Daily Streak
+
+</span>
+
+</div>
+
+
+
+<div class="stat">
+
+<h2
+id="reviewQueue">
+
+0
+
+</h2>
+
+<span>
+
+Review Queue
+
+</span>
+
+</div>
+
+</div>
+
+
+
+<div class="complete-buttons">
+
+<button
+id="studyAgainBtn"
+class="primary-btn">
+
+🔄 Study Again
+
+</button>
+
+<button
+id="homeBtn"
+class="secondary-btn">
+
+🏠 Home
+
+</button>
+
+</div>
 
 </div>
 
 
 
 <!-- ===========================
-     BACK OF CARD
-============================ -->
+        ABOUT DEVELOPER
+=========================== -->
 
-<div class="card-back">
+<div class="developer-card">
 
-    <div class="answer-chip">
+<div class="developer-avatar">
 
-        <i class="fa-solid fa-circle-check"></i>
+<i class="fa-solid fa-code"></i>
 
-        Correct Answer
+</div>
 
-    </div>
+<h2>
 
+Mohammad Shahnawaz Faiyaz
 
-    <div class="answer-box">
+</h2>
 
-        <h2 id="answer">
+<p>
 
-            Please wait...
+Designed & Developed AuraCards v4.0
 
-        </h2>
+</p>
 
-    </div>
+<div class="tech-stack">
 
+<span>HTML5</span>
 
-    <div class="explanation-box">
+<span>CSS3</span>
 
-        <p id="explanation">
+<span>JavaScript</span>
 
-            Explanation will appear here after the flashcard is loaded.
-
-        </p>
-
-    </div>
-
-
-    <button
-        id="backFlipBtn"
-        class="flip-btn">
-
-        <i class="fa-solid fa-rotate-left"></i>
-
-        <span>
-
-            Back To Question
-
-        </span>
-
-    </button>
+<span>Open Trivia DB API</span>
 
 </div>
 
 </div>
 
+
+
+<footer class="footer">
+
+<p>
+
+© 2026 AuraCards v4.0
+
+</p>
+
+<p>
+
+Designed & Developed by
+
+<strong>
+
+Mohammad Shahnawaz Faiyaz
+
+</strong>
+
+</p>
+
+</footer>
+
+</section>
+
 </div>
 
-</main>
-        <!-- ==========================
-             BOTTOM CONTROLS
-        ========================== -->
-
-        <section class="bottom-controls">
-
-            <button
-                class="control-btn"
-                id="prevBtn">
-
-                <i class="fa-solid fa-arrow-left"></i>
-
-                <span>Previous</span>
-
-            </button>
-
-            <button
-                class="control-btn"
-                id="shuffleBtn">
-
-                <i class="fa-solid fa-shuffle"></i>
-
-                <span>Shuffle</span>
-
-            </button>
-
-            <button
-                class="control-btn primary-btn"
-                id="nextBtn">
-
-                <i class="fa-solid fa-arrow-right"></i>
-
-                <span>Next</span>
-
-            </button>
-
-            <button
-                class="control-btn"
-                id="shareBtn">
-
-                <i class="fa-solid fa-share-nodes"></i>
-
-                <span>Share</span>
-
-            </button>
-
-        </section>
-
-
-
-        <!-- ==========================
-             PROGRESS BAR
-        ========================== -->
-
-        <section class="progress-container">
-
-            <div class="progress-track">
-
-                <div
-                    id="progressFill"
-                    class="progress-fill">
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ==========================
-             TIMER CARD
-        ========================== -->
-
-        <section class="timer-card">
-
-            <div class="timer-icon">
-
-                <i class="fa-regular fa-clock"></i>
-
-            </div>
-
-            <div class="timer-text">
-
-                <small>
-
-                    Next Refresh In
-
-                </small>
-
-                <h2 id="countdown">
-
-                    30:00
-
-                </h2>
-
-            </div>
-
-            <div class="timer-info">
-
-                New flashcards will be
-                loaded automatically
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ==========================
-             FOOTER
-        ========================== -->
-
-        <footer>
-
-            <span>
-
-                ✨ Learn
-
-            </span>
-
-            <span>
-
-                • Think
-
-            </span>
-
-            <span>
-
-                • Remember
-
-            </span>
-
-            <span>
-
-                • Repeat
-
-            </span>
-
-        </footer>
-
-    </div>
-
-
-
-    <!-- ==========================
-         JAVASCRIPT
-    ========================== -->
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 
