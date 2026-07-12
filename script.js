@@ -1,133 +1,78 @@
-/*=========================================
-        AuraCards v2.0
-=========================================*/
+/*====================================================
+        AuraCards v4.0
+        Designed & Developed by
+        Mohammad Shahnawaz Faiyaz
+====================================================*/
 
+/*==========================
+        DOM ELEMENTS
+==========================*/
 
-//==========================================
-// DOM ELEMENTS
-//==========================================
+const homeScreen = document.getElementById("homeScreen");
+const quizScreen = document.getElementById("quizScreen");
+const explanationScreen = document.getElementById("explanationScreen");
+const completeScreen = document.getElementById("completeScreen");
 
-const flashCard = document.getElementById("flashCard");
+const startBtn = document.getElementById("startBtn");
+const backBtn = document.getElementById("backBtn");
+const studyAgainBtn = document.getElementById("studyAgainBtn");
+const homeBtn = document.getElementById("homeBtn");
+
+const category = document.getElementById("category");
+const difficulty = document.getElementById("difficulty");
+const amount = document.getElementById("amount");
+const thinkTime = document.getElementById("thinkTime");
+const answerTime = document.getElementById("answerTime");
 
 const question = document.getElementById("question");
+const optionButtons = [
+document.getElementById("option1"),
+document.getElementById("option2"),
+document.getElementById("option3"),
+document.getElementById("option4")
+];
 
-const answer = document.getElementById("answer");
-
-const explanation = document.getElementById("explanation");
-
-const category = document.getElementById("cardCategory");
-
-const progress = document.getElementById("progress");
-
+const questionCount = document.getElementById("questionCount");
 const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+const scoreText = document.getElementById("scoreText");
+const xpText = document.getElementById("xpText");
 
-const countdown = document.getElementById("countdown");
+const timer = document.getElementById("timer");
+const ringProgress = document.getElementById("ringProgress");
 
-const categorySelect = document.getElementById("categorySelect");
+const answerStatus = document.getElementById("answerStatus");
+const correctAnswer = document.getElementById("correctAnswer");
+const explanationText = document.getElementById("explanationText");
+const factText = document.getElementById("factText");
+const nextCountdown = document.getElementById("nextCountdown");
 
-const flipBtn = document.getElementById("flipBtn");
+/*==========================
+        VARIABLES
+==========================*/
 
-const backFlipBtn = document.getElementById("backFlipBtn");
+const API =
+"https://opentdb.com/api.php";
 
-const nextBtn = document.getElementById("nextBtn");
+let questions = [];
 
-const prevBtn = document.getElementById("prevBtn");
+let currentQuestion = 0;
 
-const shuffleBtn = document.getElementById("shuffleBtn");
+let score = 0;
 
-const shareBtn = document.getElementById("shareBtn");
+let xp = 0;
 
-const speakBtn = document.getElementById("speakBtn");
+let thinkTimer = null;
 
-const favoriteBtn = document.getElementById("cardFavoriteBtn");
+let answerTimer = null;
 
-const themeBtn = document.getElementById("themeBtn");
+let sessionSeconds = 0;
 
-const body = document.body;
+let studyClock = null;
 
-
-//==========================================
-// VARIABLES
-//==========================================
-
-let flashcards = [];
-
-let currentIndex = 0;
-
-let isFlipped = false;
-
-let refreshTime = 1800;
-
-let darkMode = true;
-
-let favorites = JSON.parse(
-
-localStorage.getItem("favorites")
-
-) || [];
-
-
-//==========================================
-// API
-//==========================================
-
-const API_BASE =
-
-"https://opentdb.com/api.php?amount=20";
-
-
-//==========================================
-// CATEGORY THEMES
-//==========================================
-
-const themes = {
-
-"General Knowledge":[
-"#2563EB",
-"#7C3AED"
-],
-
-"Science & Nature":[
-"#10B981",
-"#059669"
-],
-
-"Computers":[
-"#0F172A",
-"#2563EB"
-],
-
-"Mathematics":[
-"#9333EA",
-"#6366F1"
-],
-
-"History":[
-"#92400E",
-"#F59E0B"
-],
-
-"Geography":[
-"#0891B2",
-"#0EA5E9"
-],
-
-"Sports":[
-"#DC2626",
-"#F97316"
-],
-
-"Animals":[
-"#16A34A",
-"#65A30D"
-]
-
-};
-
-
-//==========================================
-// DECODE HTML
-//==========================================
+/*==========================
+        HELPERS
+==========================*/
 
 function decode(text){
 
@@ -139,150 +84,131 @@ return txt.value;
 
 }
 
+function shuffle(array){
 
-//==========================================
-// CHANGE THEME
-//==========================================
+for(let i=array.length-1;i>0;i--){
 
-function applyTheme(name){
+const j=Math.floor(Math.random()*(i+1));
 
-const colors =
-
-themes[name] ||
-
-themes["General Knowledge"];
-
-document.documentElement.style.setProperty(
-
-"--blue",
-
-colors[0]
-
-);
-
-document.documentElement.style.setProperty(
-
-"--purple",
-
-colors[1]
-
-);
+[array[i],array[j]]=[array[j],array[i]];
 
 }
 
-
-//==========================================
-// DISPLAY CARD
-//==========================================
-
-function showCard(){
-
-if(flashcards.length===0)return;
-
-const card =
-
-flashcards[currentIndex];
-
-question.textContent =
-
-card.question;
-
-answer.textContent =
-
-card.answer;
-
-category.textContent =
-
-card.category;
-
-explanation.textContent =
-
-card.explanation;
-
-progress.textContent =
-
-`${currentIndex+1} / ${flashcards.length}`;
-
-progressFill.style.width =
-
-`${((currentIndex+1)/flashcards.length)*100}%`;
-
-applyTheme(card.category);
-
-updateFavorite();
+return array;
 
 }
 
+function showScreen(screen){
 
-//==========================================
-// LOAD FLASHCARDS
-//==========================================
+homeScreen.classList.remove("active");
+quizScreen.classList.remove("active");
+explanationScreen.classList.remove("active");
+completeScreen.classList.remove("active");
 
-async function loadFlashcards(){
+screen.classList.add("active");
+
+}
+
+/*==========================
+        START
+==========================*/
+
+startBtn.addEventListener("click",()=>{
+
+score=0;
+xp=0;
+currentQuestion=0;
+
+scoreText.textContent="⭐ Score : 0";
+xpText.textContent="0";
+
+loadQuestions();
+
+});
+
+studyAgainBtn.addEventListener("click",()=>{
+
+location.reload();
+
+});
+
+homeBtn.addEventListener("click",()=>{
+
+location.reload();
+
+});
+
+backBtn.addEventListener("click",()=>{
+
+clearInterval(thinkTimer);
+clearInterval(answerTimer);
+clearInterval(studyClock);
+
+showScreen(homeScreen);
+
+});
+
+/*==========================
+        LOAD QUESTIONS
+==========================*/
+
+async function loadQuestions(){
+
+showScreen(quizScreen);
+
+question.textContent="Loading Questions...";
+
+const url=
+
+`${API}?amount=${amount.value}&category=${category.value}&difficulty=${difficulty.value}&type=multiple`;
 
 try{
 
-let url = API_BASE;
+const response=await fetch(url);
 
-if(categorySelect.value){
+const data=await response.json();
 
-url +=
+questions=data.results.map(item=>{
 
-`&category=${categorySelect.value}`;
-
-}
-
-const response =
-
-await fetch(url);
-
-const data =
-
-await response.json();
-
-flashcards =
-
-data.results.map(item=>({
-
-question:
-
-decode(item.question),
-
-answer:
+const options=[
 
 decode(item.correct_answer),
 
-category:
+...item.incorrect_answers.map(decode)
 
-decode(item.category),
+];
+
+shuffle(options);
+
+return{
+
+question:decode(item.question),
+
+correct:decode(item.correct_answer),
+
+options:options,
 
 explanation:
 
-"Read the question carefully, recall the answer yourself, then flip the card to strengthen your memory."
+"This answer is correct because it matches the official quiz database.",
 
-}));
+fact:
 
-flashcards.sort(
+"Learning by answering questions improves long-term memory."
 
-()=>Math.random()-0.5
+};
 
-);
+});
 
-currentIndex = 0;
+startStudyClock();
 
-showCard();
+displayQuestion();
 
-}
+}catch(error){
 
-catch(error){
+question.textContent=
 
-question.textContent =
-
-"Unable to load flashcards.";
-
-answer.textContent =
-
-"Please check your internet connection.";
+"Unable to load questions.";
 
 console.error(error);
 
@@ -290,692 +216,687 @@ console.error(error);
 
 }
 
+/*==========================
+        DISPLAY QUESTION
+==========================*/
 
-//==========================================
-// CATEGORY CHANGE
-//==========================================
+function displayQuestion(){
 
-categorySelect.addEventListener(
+const q=questions[currentQuestion];
 
-"change",
+question.textContent=q.question;
 
-loadFlashcards
+questionCount.textContent=
+
+`Question ${currentQuestion+1} of ${questions.length}`;
+
+optionButtons.forEach((button,index)=>{
+
+button.textContent=q.options[index];
+
+button.disabled=false;
+
+button.classList.remove(
+
+"correct",
+
+"wrong"
 
 );
 
+button.onclick=()=>{
 
-//==========================================
-// INITIAL LOAD
-//==========================================
+checkAnswer(button);
 
-loadFlashcards();
-/*=========================================
-        FLIP CARD
-=========================================*/
-
-function flipCard(){
-
-    flashCard.classList.toggle("flip");
-
-    isFlipped = !isFlipped;
-
-}
-
-flipBtn.addEventListener("click",flipCard);
-
-backFlipBtn.addEventListener("click",flipCard);
-
-
-
-/*=========================================
-        RESET CARD
-=========================================*/
-
-function resetCard(){
-
-    flashCard.classList.remove("flip");
-
-    isFlipped=false;
-
-}
-
-
-
-/*=========================================
-        NEXT CARD
-=========================================*/
-
-nextBtn.addEventListener("click",()=>{
-
-    if(flashcards.length===0) return;
-
-    currentIndex++;
-
-    if(currentIndex>=flashcards.length){
-
-        currentIndex=0;
-
-    }
-
-    resetCard();
-
-    showCard();
+};
 
 });
-
-
-
-/*=========================================
-        PREVIOUS CARD
-=========================================*/
-
-prevBtn.addEventListener("click",()=>{
-
-    if(flashcards.length===0) return;
-
-    currentIndex--;
-
-    if(currentIndex<0){
-
-        currentIndex=flashcards.length-1;
-
-    }
-
-    resetCard();
-
-    showCard();
-
-});
-
-
-
-/*=========================================
-        SHUFFLE
-=========================================*/
-
-shuffleBtn.addEventListener("click",()=>{
-
-    flashcards.sort(()=>Math.random()-0.5);
-
-    currentIndex=0;
-
-    resetCard();
-
-    showCard();
-
-});
-
-
-
-/*=========================================
-        FAVORITES
-=========================================*/
-
-function updateFavorite(){
-
-    if(flashcards.length===0) return;
-
-    const current=flashcards[currentIndex];
-
-    const exists=favorites.some(card=>
-
-        card.question===current.question
-
-    );
-
-    if(exists){
-
-        favoriteBtn.innerHTML=
-
-        '<i class="fa-solid fa-heart"></i>';
-
-        favoriteBtn.style.color="#ff4d6d";
-
-    }
-
-    else{
-
-        favoriteBtn.innerHTML=
-
-        '<i class="fa-regular fa-heart"></i>';
-
-        favoriteBtn.style.color="#ffffff";
-
-    }
-
-}
-
-
-
-favoriteBtn.addEventListener("click",()=>{
-
-    if(flashcards.length===0) return;
-
-    const current=flashcards[currentIndex];
-
-    const index=favorites.findIndex(card=>
-
-        card.question===current.question
-
-    );
-
-    if(index===-1){
-
-        favorites.push(current);
-
-    }
-
-    else{
-
-        favorites.splice(index,1);
-
-    }
-
-    localStorage.setItem(
-
-        "favorites",
-
-        JSON.stringify(favorites)
-
-    );
-
-    updateFavorite();
-
-});
-
-
-
-/*=========================================
-        PROGRESS BAR
-=========================================*/
-
-function updateProgress(){
-
-    progress.textContent=
-
-    `${currentIndex+1} / ${flashcards.length}`;
-
-    progressFill.style.width=
-
-    `${((currentIndex+1)/flashcards.length)*100}%`;
-
-}
-
-
-
-/*=========================================
-        ANIMATE CARD
-=========================================*/
-
-function animateCard(){
-
-    flashCard.animate(
-
-    [
-
-        {
-
-            transform:"scale(.96)",
-
-            opacity:.7
-
-        },
-
-        {
-
-            transform:"scale(1)",
-
-            opacity:1
-
-        }
-
-    ],
-
-    {
-
-        duration:250,
-
-        easing:"ease"
-
-    });
-
-}
-
-
-
-/*=========================================
-        UPDATE SHOWCARD
-=========================================*/
-
-// Replace the LAST PART of your
-// showCard() function with:
 
 updateProgress();
 
-updateFavorite();
+startThinkingTimer();
 
-animateCard();
-/*=========================================
-        DARK MODE
-=========================================*/
+}
+/*====================================================
+            THINKING TIMER
+====================================================*/
 
-themeBtn.addEventListener("click",()=>{
+function startThinkingTimer(){
 
-    darkMode=!darkMode;
+clearInterval(thinkTimer);
 
-    body.classList.toggle("light");
+let seconds=parseInt(thinkTime.value);
 
-    localStorage.setItem(
+updateTimer(seconds);
 
-        "theme",
+const radius=75;
+const circumference=2*Math.PI*radius;
 
-        darkMode?"dark":"light"
+ringProgress.style.strokeDasharray=circumference;
 
-    );
+thinkTimer=setInterval(()=>{
 
-});
+seconds--;
 
-const savedTheme=
+updateTimer(seconds);
 
-localStorage.getItem("theme");
+const progress=seconds/parseInt(thinkTime.value);
 
-if(savedTheme==="light"){
+ringProgress.style.strokeDashoffset=
+circumference-(progress*circumference);
 
-    darkMode=false;
+if(progress>.5){
 
-    body.classList.add("light");
+ringProgress.style.stroke="#22C55E";
+
+}else if(progress>.2){
+
+ringProgress.style.stroke="#F59E0B";
+
+}else{
+
+ringProgress.style.stroke="#EF4444";
 
 }
 
+if(seconds<=0){
 
+clearInterval(thinkTimer);
 
-/*=========================================
-        TEXT TO SPEECH
-=========================================*/
-
-function speakCard(){
-
-    if(flashcards.length===0) return;
-
-    speechSynthesis.cancel();
-
-    const speech=
-
-    new SpeechSynthesisUtterance(
-
-        isFlipped
-
-        ? answer.textContent
-
-        : question.textContent
-
-    );
-
-    speech.lang="en-US";
-
-    speech.rate=.95;
-
-    speech.pitch=1;
-
-    speech.volume=1;
-
-    speechSynthesis.speak(speech);
+showExplanation(false);
 
 }
-
-speakBtn.addEventListener(
-
-"click",
-
-speakCard
-
-);
-
-
-
-/*=========================================
-        SHARE CARD
-=========================================*/
-
-shareBtn.addEventListener(
-
-"click",
-
-async()=>{
-
-const current=
-
-flashcards[currentIndex];
-
-const text=
-
-`${current.question}
-
-Answer:
-${current.answer}`;
-
-if(navigator.share){
-
-await navigator.share({
-
-title:"AuraCards",
-
-text:text
-
-});
-
-}
-
-else{
-
-await navigator.clipboard.writeText(text);
-
-alert(
-
-"Flashcard copied to clipboard."
-
-);
-
-}
-
-});
-
-
-
-/*=========================================
-        COUNTDOWN TIMER
-=========================================*/
-
-function startTimer(){
-
-setInterval(()=>{
-
-refreshTime--;
-
-if(refreshTime<0){
-
-refreshTime=1800;
-
-loadFlashcards();
-
-}
-
-const min=
-
-String(
-
-Math.floor(refreshTime/60)
-
-).padStart(2,"0");
-
-const sec=
-
-String(
-
-refreshTime%60
-
-).padStart(2,"0");
-
-countdown.textContent=
-
-`${min}:${sec}`;
 
 },1000);
 
 }
 
-startTimer();
 
 
+/*====================================================
+                TIMER
+====================================================*/
 
-/*=========================================
-        SWIPE SUPPORT
-=========================================*/
+function updateTimer(seconds){
 
-let startX=0;
+const min=
 
-flashCard.addEventListener(
+String(Math.floor(seconds/60))
 
-"touchstart",
+.padStart(2,"0");
 
-e=>{
+const sec=
 
-startX=
+String(seconds%60)
 
-e.changedTouches[0].screenX;
+.padStart(2,"0");
 
-}
+timer.textContent=
 
-);
-
-flashCard.addEventListener(
-
-"touchend",
-
-e=>{
-
-const endX=
-
-e.changedTouches[0].screenX;
-
-const diff=
-
-startX-endX;
-
-if(diff>70){
-
-nextBtn.click();
+`${min}:${sec}`;
 
 }
 
-if(diff<-70){
-
-prevBtn.click();
-
-}
-
-}
-
-);
 
 
+/*====================================================
+            CHECK ANSWER
+====================================================*/
 
-/*=========================================
-        KEYBOARD SUPPORT
-=========================================*/
+function checkAnswer(button){
 
-document.addEventListener(
+clearInterval(thinkTimer);
 
-"keydown",
+optionButtons.forEach(btn=>{
 
-e=>{
+btn.disabled=true;
 
-switch(e.key){
+});
 
-case "ArrowRight":
+const q=questions[currentQuestion];
 
-nextBtn.click();
+const selected=
 
-break;
+button.textContent;
 
-case "ArrowLeft":
+if(selected===q.correct){
 
-prevBtn.click();
+button.classList.add("correct");
 
-break;
+score++;
 
-case " ":
+xp+=10;
 
-e.preventDefault();
+scoreText.textContent=
 
-flipCard();
+`⭐ Score : ${score}`;
 
-break;
+xpText.textContent=xp;
+
+}else{
+
+button.classList.add("wrong");
+
+optionButtons.forEach(btn=>{
+
+if(btn.textContent===q.correct){
+
+btn.classList.add("correct");
 
 }
 
 });
 
+}
+
+setTimeout(()=>{
+
+showExplanation(
+
+selected===q.correct
+
+);
+
+},1800);
+
+}
 
 
-/*=========================================
-        AUTO SAVE
-=========================================*/
 
-function saveState(){
+/*====================================================
+        SHOW EXPLANATION
+====================================================*/
+
+function showExplanation(correct){
+
+showScreen(explanationScreen);
+
+const q=questions[currentQuestion];
+
+if(correct){
+
+answerStatus.textContent=
+
+"✔ Correct!";
+
+answerStatus.classList.remove("wrong");
+
+}else{
+
+answerStatus.textContent=
+
+"✖ Incorrect";
+
+answerStatus.classList.add("wrong");
+
+}
+
+correctAnswer.textContent=q.correct;
+
+explanationText.textContent=
+
+q.explanation;
+
+factText.textContent=
+
+q.fact;
+
+startAnswerCountdown();
+
+}
+
+
+
+/*====================================================
+        EXPLANATION TIMER
+====================================================*/
+
+function startAnswerCountdown(){
+
+clearInterval(answerTimer);
+
+let seconds=
+
+parseInt(answerTime.value);
+
+nextCountdown.textContent=
+
+seconds;
+
+answerTimer=setInterval(()=>{
+
+seconds--;
+
+nextCountdown.textContent=
+
+seconds;
+
+if(seconds<=0){
+
+clearInterval(answerTimer);
+
+nextQuestion();
+
+}
+
+},1000);
+
+}
+
+
+
+/*====================================================
+            NEXT QUESTION
+====================================================*/
+
+function nextQuestion(){
+
+currentQuestion++;
+
+if(currentQuestion>=questions.length){
+
+finishSession();
+
+return;
+
+}
+
+showScreen(quizScreen);
+
+displayQuestion();
+
+}
+
+
+
+/*====================================================
+            PROGRESS
+====================================================*/
+
+function updateProgress(){
+
+const percent=
+
+((currentQuestion+1)/questions.length)*100;
+
+progressFill.style.width=
+
+percent+"%";
+
+progressText.textContent=
+
+Math.round(percent)+"%";
+
+}
+
+
+
+/*====================================================
+        STUDY CLOCK
+====================================================*/
+
+function startStudyClock(){
+
+clearInterval(studyClock);
+
+sessionSeconds=0;
+
+studyClock=setInterval(()=>{
+
+sessionSeconds++;
+
+},1000);
+
+}
+/*====================================================
+            THEME SYSTEM
+====================================================*/
+
+const themeSelect = document.getElementById("theme");
+const themeBtn = document.getElementById("themeBtn");
+
+const themes = [
+"Ocean Blue",
+"Neon Purple",
+"Dark",
+"AMOLED",
+"Light"
+];
+
+let currentTheme = 0;
+
+function applyTheme(name){
+
+const root = document.documentElement;
+
+switch(name){
+
+case "Ocean Blue":
+
+root.style.setProperty("--primary","#3B82F6");
+root.style.setProperty("--secondary","#06B6D4");
+root.style.setProperty("--bg","#08111F");
+root.style.setProperty("--text","#FFFFFF");
+
+break;
+
+case "Neon Purple":
+
+root.style.setProperty("--primary","#8B5CF6");
+root.style.setProperty("--secondary","#EC4899");
+root.style.setProperty("--bg","#160B28");
+root.style.setProperty("--text","#FFFFFF");
+
+break;
+
+case "Dark":
+
+root.style.setProperty("--primary","#2563EB");
+root.style.setProperty("--secondary","#6366F1");
+root.style.setProperty("--bg","#111111");
+root.style.setProperty("--text","#FFFFFF");
+
+break;
+
+case "AMOLED":
+
+root.style.setProperty("--primary","#00E5FF");
+root.style.setProperty("--secondary","#3B82F6");
+root.style.setProperty("--bg","#000000");
+root.style.setProperty("--text","#FFFFFF");
+
+break;
+
+case "Light":
+
+root.style.setProperty("--primary","#2563EB");
+root.style.setProperty("--secondary","#8B5CF6");
+root.style.setProperty("--bg","#F8FAFC");
+root.style.setProperty("--text","#111827");
+
+break;
+
+}
+
+localStorage.setItem("AuraTheme",name);
+
+}
+
+themeSelect.addEventListener("change",()=>{
+
+applyTheme(themeSelect.value);
+
+});
+
+themeBtn.addEventListener("click",()=>{
+
+currentTheme++;
+
+if(currentTheme>=themes.length){
+
+currentTheme=0;
+
+}
+
+themeSelect.value=themes[currentTheme];
+
+applyTheme(themes[currentTheme]);
+
+});
+
+const savedTheme=
+
+localStorage.getItem("AuraTheme");
+
+if(savedTheme){
+
+themeSelect.value=savedTheme;
+
+applyTheme(savedTheme);
+
+}
+
+/*====================================================
+                FAVORITES
+====================================================*/
+
+const favoriteBtn=
+
+document.getElementById("favoriteBtn");
+
+let favorites=
+
+JSON.parse(localStorage.getItem("AuraFavorites"))||[];
+
+favoriteBtn.addEventListener("click",()=>{
+
+const q=questions[currentQuestion];
+
+const index=
+
+favorites.findIndex(item=>item.question===q.question);
+
+if(index===-1){
+
+favorites.push(q);
+
+favoriteBtn.innerHTML=
+
+'<i class="fa-solid fa-heart"></i>';
+
+}else{
+
+favorites.splice(index,1);
+
+favoriteBtn.innerHTML=
+
+'<i class="fa-regular fa-heart"></i>';
+
+}
 
 localStorage.setItem(
 
-"currentCard",
+"AuraFavorites",
 
-currentIndex
-
-);
-
-}
-
-function restoreState(){
-
-const saved=
-
-localStorage.getItem(
-
-"currentCard"
+JSON.stringify(favorites)
 
 );
-
-if(saved){
-
-currentIndex=
-
-Number(saved);
-
-}
-
-}
-
-nextBtn.addEventListener(
-
-"click",
-
-saveState
-
-);
-
-prevBtn.addEventListener(
-
-"click",
-
-saveState
-
-);
-
-restoreState();
-
-
-
-/*=========================================
-        LOADING EFFECT
-=========================================*/
-
-function loading(state){
-
-if(state){
-
-flashCard.style.opacity=".5";
-
-flashCard.style.pointerEvents="none";
-
-}
-
-else{
-
-flashCard.style.opacity="1";
-
-flashCard.style.pointerEvents="auto";
-
-}
-
-}
-
-
-
-/*=========================================
-        ONLINE / OFFLINE
-=========================================*/
-
-window.addEventListener(
-
-"offline",
-
-()=>{
-
-alert(
-
-"You are offline."
-
-);
-
-}
-
-);
-
-window.addEventListener(
-
-"online",
-
-()=>{
-
-loadFlashcards();
-
-}
-
-);
-
-
-
-/*=========================================
-        APP START
-=========================================*/
-
-window.addEventListener(
-
-"load",
-
-()=>{
-
-loading(false);
-
-showCard();
 
 });
-/*=========================================
-        RIPPLE EFFECT
-=========================================*/
 
-document.querySelectorAll(
+/*====================================================
+            TEXT TO SPEECH
+====================================================*/
 
-".control-btn,.icon-btn,.floating-btn,.flip-btn"
+const speakerBtn=
 
-).forEach(btn=>{
+document.getElementById("speakerBtn");
 
-btn.addEventListener("click",e=>{
+speakerBtn.addEventListener("click",()=>{
 
-const ripple=
+speechSynthesis.cancel();
 
-document.createElement("span");
+const speech=
+
+new SpeechSynthesisUtterance();
+
+speech.text=question.textContent;
+
+speech.lang="en-US";
+
+speech.rate=0.95;
+
+speech.pitch=1;
+
+speech.volume=1;
+
+speechSynthesis.speak(speech);
+
+});
+
+/*====================================================
+                SHARE
+====================================================*/
+
+if(navigator.share){
+
+const shareButton=document.createElement("button");
+
+shareButton.className="floating-btn";
+
+shareButton.style.bottom="20px";
+
+shareButton.style.right="20px";
+
+shareButton.innerHTML=
+
+'<i class="fa-solid fa-share-nodes"></i>';
+
+document.body.appendChild(shareButton);
+
+shareButton.onclick=async()=>{
+
+try{
+
+await navigator.share({
+
+title:"AuraCards",
+
+text:question.textContent
+
+});
+
+}catch(e){}
+
+};
+
+}
+
+/*====================================================
+            COMPLETE SESSION
+====================================================*/
+
+function finishSession(){
+
+clearInterval(thinkTimer);
+
+clearInterval(answerTimer);
+
+clearInterval(studyClock);
+
+showScreen(completeScreen);
+
+document.getElementById("finalScore").textContent=
+
+`${score}/${questions.length}`;
+
+document.getElementById("finalAccuracy").textContent=
+
+Math.round((score/questions.length)*100)+"%";
+
+document.getElementById("finalXP").textContent=
+
+xp;
+
+const minutes=
+
+Math.floor(sessionSeconds/60);
+
+const seconds=
+
+sessionSeconds%60;
+
+document.getElementById("finalStudyTime").textContent=
+
+`${minutes}m ${seconds}s`;
+
+document.getElementById("reviewQueue").textContent=
+
+questions.length-score;
+
+document.getElementById("finalStreak").textContent=
+
+"🔥 "+getStreak();
+
+}
+
+/*====================================================
+            DAILY STREAK
+====================================================*/
+
+function getStreak(){
+
+let streak=
+
+parseInt(localStorage.getItem("AuraStreak"))||0;
+
+const today=
+
+new Date().toDateString();
+
+const last=
+
+localStorage.getItem("AuraLastDay");
+
+if(last!==today){
+
+streak++;
+
+localStorage.setItem("AuraStreak",streak);
+
+localStorage.setItem("AuraLastDay",today);
+
+}
+
+return streak;
+
+}
+
+/*====================================================
+            STARTUP
+====================================================*/
+
+window.addEventListener("load",()=>{
+
+console.clear();
+
+console.log(
+
+"%cAuraCards v4.0",
+
+"font-size:20px;color:#3B82F6;font-weight:bold"
+
+);
+
+console.table({
+
+Developer:"Mohammad Shahnawaz Faiyaz",
+
+Version:"4.0"
+
+});
+
+});
+/*====================================================
+        PART 4 - UI ENHANCEMENTS
+====================================================*/
+
+// Ripple Effect
+document.querySelectorAll("button").forEach(button=>{
+
+button.addEventListener("click",function(e){
+
+const ripple=document.createElement("span");
 
 ripple.className="ripple";
 
-ripple.style.left=
+const rect=this.getBoundingClientRect();
 
-`${e.offsetX}px`;
+ripple.style.left=(e.clientX-rect.left)+"px";
 
-ripple.style.top=
+ripple.style.top=(e.clientY-rect.top)+"px";
 
-`${e.offsetY}px`;
-
-btn.appendChild(ripple);
+this.appendChild(ripple);
 
 setTimeout(()=>{
 
@@ -987,324 +908,120 @@ ripple.remove();
 
 });
 
+// Small vibration
 
-
-/*=========================================
-      BUTTON HOVER SOUND
-=========================================*/
-
-function vibrate(){
+function vibrate(ms=40){
 
 if(navigator.vibrate){
 
-navigator.vibrate(20);
+navigator.vibrate(ms);
 
 }
 
 }
 
-document.querySelectorAll("button")
+document.querySelectorAll("button").forEach(btn=>{
 
-.forEach(btn=>{
+btn.addEventListener("click",()=>{
 
-btn.addEventListener(
-
-"click",
-
-vibrate
-
-);
+vibrate();
 
 });
 
+});
 
+// Floating particles
 
-/*=========================================
-      AUTO CHANGE THEME
-=========================================*/
+function createParticle(){
 
-function autoTheme(){
+const particle=document.createElement("div");
 
-const current=
+particle.className="particle";
 
-flashcards[currentIndex];
+particle.style.left=Math.random()*100+"vw";
 
-applyTheme(
+particle.style.animationDuration=(6+Math.random()*4)+"s";
 
-current.category
-
-);
-
-}
-
-nextBtn.addEventListener(
-
-"click",
-
-autoTheme
-
-);
-
-prevBtn.addEventListener(
-
-"click",
-
-autoTheme
-
-);
-
-shuffleBtn.addEventListener(
-
-"click",
-
-autoTheme
-
-);
-
-
-
-/*=========================================
-      PAGE VISIBILITY
-=========================================*/
-
-document.addEventListener(
-
-"visibilitychange",
-
-()=>{
-
-if(document.hidden){
-
-speechSynthesis.cancel();
-
-}
-
-}
-
-);
-
-
-
-/*=========================================
-      PRELOAD NEXT CARD
-=========================================*/
-
-function preload(){
-
-const next=
-
-flashcards[currentIndex+1];
-
-if(next){
-
-console.log(
-
-"Next:",
-
-next.question
-
-);
-
-}
-
-}
-
-nextBtn.addEventListener(
-
-"click",
-
-preload
-
-);
-
-
-
-/*=========================================
-      CARD SHADOW EFFECT
-=========================================*/
-
-flashCard.addEventListener(
-
-"mousemove",
-
-e=>{
-
-const rect=
-
-flashCard.getBoundingClientRect();
-
-const x=
-
-e.clientX-rect.left;
-
-const y=
-
-e.clientY-rect.top;
-
-flashCard.style.boxShadow=
-
-`${(x-180)/10}px ${(y-220)/10}px 40px rgba(0,0,0,.35)`;
-
-}
-
-);
-
-flashCard.addEventListener(
-
-"mouseleave",
-
-()=>{
-
-flashCard.style.boxShadow="";
-
-}
-
-);
-
-
-
-/*=========================================
-      RANDOM TIP
-=========================================*/
-
-const tips=[
-
-"Practice daily 📚",
-
-"Think before flipping 💡",
-
-"Revision improves memory 🧠",
-
-"Small steps every day 🚀",
-
-"Stay curious 🌍"
-
-];
-
-function randomTip(){
-
-const footer=
-
-document.querySelector("footer");
-
-if(!footer)return;
-
-footer.innerHTML=
-
-tips[Math.floor(
-
-Math.random()*tips.length
-
-)];
-
-}
-
-setInterval(
-
-randomTip,
-
-15000
-
-);
-
-
-
-/*=========================================
-      CONNECTION CHECK
-=========================================*/
-
-async function connection(){
-
-if(!navigator.onLine){
-
-console.log(
-
-"Offline"
-
-);
-
-}
-
-}
-
-setInterval(
-
-connection,
-
-5000
-
-);
-
-
-
-/*=========================================
-      RESET TIMER
-=========================================*/
-
-function resetTimer(){
-
-refreshTime=1800;
-
-}
-
-categorySelect.addEventListener(
-
-"change",
-
-resetTimer
-
-);
-
-
-
-/*=========================================
-      PREVENT DOUBLE CLICK
-=========================================*/
-
-let busy=false;
-
-function lock(){
-
-busy=true;
+document.body.appendChild(particle);
 
 setTimeout(()=>{
 
-busy=false;
+particle.remove();
 
-},250);
-
-}
-
-[nextBtn,prevBtn,flipBtn]
-
-.forEach(btn=>{
-
-btn.addEventListener(
-
-"click",
-
-()=>{
-
-if(busy)return;
-
-lock();
+},10000);
 
 }
 
-);
+setInterval(createParticle,700);
+
+// Confetti
+
+function celebrate(){
+
+for(let i=0;i<80;i++){
+
+const confetti=document.createElement("div");
+
+confetti.className="confetti";
+
+confetti.style.left=Math.random()*100+"vw";
+
+confetti.style.background=`hsl(${Math.random()*360},90%,60%)`;
+
+confetti.style.animationDuration=(2+Math.random()*2)+"s";
+
+document.body.appendChild(confetti);
+
+setTimeout(()=>{
+
+confetti.remove();
+
+},5000);
+
+}
+
+}
+
+// Achievement popup
+
+function showAchievement(text){
+
+const popup=document.createElement("div");
+
+popup.className="achievement";
+
+popup.textContent=text;
+
+document.body.appendChild(popup);
+
+setTimeout(()=>{
+
+popup.remove();
+
+},3000);
+
+}
+
+// Celebrate when session ends
+
+const oldFinishSession=finishSession;
+
+finishSession=function(){
+
+oldFinishSession();
+
+celebrate();
+
+showAchievement("🏆 Session Completed!");
+
+};
+
+// Startup
+
+window.addEventListener("load",()=>{
+
+console.log("AuraCards v4.0 Loaded");
+
+console.log("Designed & Developed by Mohammad Shahnawaz Faiyaz");
 
 });
-
-
-
-/*=========================================
-      END OF APP
-=========================================*/
-
-console.log(
-
-"%c AuraCards v2.0 Ready",
-
-"color:#60A5FA;font-size:18px;font-weight:bold;"
-
-);
